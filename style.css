@@ -1,0 +1,241 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Body */
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+  color: #1f2937;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 30px 20px;
+}
+
+/* Title */
+h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+/* Drag & Drop */
+.drop-zone {
+  border: 2px dashed #6366f1;
+  padding: 50px 20px;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.drop-zone p {
+  font-size: 16px;
+  color: #4b5563;
+}
+
+.drop-zone:hover {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: #4f46e5;
+  transform: scale(1.01);
+}
+
+/* Card */
+.card {
+  margin-top: 25px;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.card h3 {
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+/* Inputs */
+label {
+  display: block;
+  margin-top: 15px;
+  font-size: 14px;
+  color: #374151;
+}
+
+select,
+input[type="range"] {
+  width: 100%;
+  margin-top: 5px;
+}
+
+/* Slider */
+input[type="range"] {
+  accent-color: #6366f1;
+  cursor: pointer;
+}
+
+/* Button */
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+/* Progress */
+progress {
+  width: 100%;
+  height: 18px;
+  margin-top: 20px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+progress::-webkit-progress-bar {
+  background: #e5e7eb;
+  border-radius: 10px;
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+}
+
+/* Status */
+#status {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #6b7280;
+  text-align: center;
+}
+
+/* Image List */
+#imageList {
+  margin-top: 25px;
+  max-height: 400px; /* control height */
+  overflow-y: auto; /* enables scroll */
+  padding-right: 5px; /* space for scrollbar */
+}
+
+#imageList::-webkit-scrollbar {
+  width: 6px;
+}
+
+#imageList::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 10px;
+}
+
+#imageList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Image Card */
+.image-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 15px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  background: white;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.image-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1; /* pushes button right */
+}
+
+.download-btn {
+  width: 100px; /* fixed width */
+  text-align: center;
+}
+
+.image-item:hover {
+  transform: translateY(-2px);
+}
+
+/* Left Side */
+.image-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.image-left img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* File name */
+.image-left span {
+  font-size: 14px;
+  color: #374151;
+  max-width: 250px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Download Button */
+.download-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.download-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.3);
+}
+
+.format-group {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.format-group label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .image-left span {
+    max-width: 150px;
+  }
+}

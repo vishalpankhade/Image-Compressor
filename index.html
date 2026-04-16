@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulk Image Compressor</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>🚀 Bulk Image Compressor</h1>
+
+      <!-- Drag & Drop -->
+      <div id="dropZone" class="drop-zone">
+        <p>Drag & Drop Images Here or Click to Upload</p>
+        <input type="file" id="fileInput" multiple accept="image/*" hidden />
+      </div>
+
+      <!-- Controls -->
+      <div class="card">
+        <h3>Compression Settings</h3>
+
+        <label> Quality: <span id="qualityValue">70%</span> </label>
+        <input
+          type="range"
+          id="quality"
+          min="10"
+          max="100"
+          step="10"
+          value="70"
+        />
+
+        <label>Format:</label>
+        <div class="format-group">
+          <label
+            ><input type="radio" name="format" value="image/jpeg" checked />
+            JPEG</label
+          >
+          <label
+            ><input type="radio" name="format" value="image/png" /> PNG</label
+          >
+          <label
+            ><input type="radio" name="format" value="image/webp" /> WEBP</label
+          >
+        </div>
+
+        <button id="compressBtn">⚡ Compress All</button>
+      </div>
+
+      <progress id="progressBar" value="0" max="100"></progress>
+      <p id="status"></p>
+
+      <p id="imageCount">0 images uploaded</p>
+
+      <!-- Image List -->
+      <div id="imageList"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/browser-image-compression"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
