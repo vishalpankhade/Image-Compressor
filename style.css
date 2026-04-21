@@ -133,12 +133,57 @@ progress::-webkit-progress-value {
   text-align: center;
 }
 
+.kb-wrapper {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.kb-wrapper label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.kb-input-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #d5deff;
+  padding: 10px 15px;
+  border-radius: 10px;
+}
+
+.kb-input-box input {
+  width: 80px;
+  padding: 6px;
+  text-align: center;
+  border-radius: 47%;
+  border-color: blue;
+  font-size: 16px;
+  background: transparent;
+}
+
+.kb-input-box span {
+  font-weight: 500;
+  color: #555;
+}
+
+.image-container {
+  max-width: 800px;
+  margin: 25px auto;
+  padding: 15px;
+  background: #f8f9ff;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
 /* Image List */
 #imageList {
-  margin-top: 25px;
-  max-height: 400px; /* control height */
-  overflow-y: auto; /* enables scroll */
-  padding-right: 5px; /* space for scrollbar */
+  max-height: 400px;
+  overflow-y: auto;
+  padding-right: 5px;
+  margin-top: 15px;
 }
 
 #imageList::-webkit-scrollbar {

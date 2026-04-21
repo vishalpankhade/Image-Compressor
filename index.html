@@ -16,45 +16,38 @@
         <input type="file" id="fileInput" multiple accept="image/*" hidden />
       </div>
 
-      <!-- Controls -->
-      <div class="card">
-        <h3>Compression Settings</h3>
+    <div class="kb-wrapper">
+      <label>Target Size</label>
 
-        <label> Quality: <span id="qualityValue">70%</span> </label>
+      <div class="kb-input-box">
         <input
-          type="range"
-          id="quality"
+          type="number"
+          id="targetSize"
+          value="100"
           min="10"
-          max="100"
           step="10"
-          value="70"
         />
+        <span>KB</span>
+      </div>
+    </div>
 
-        <label>Format:</label>
-        <div class="format-group">
-          <label
-            ><input type="radio" name="format" value="image/jpeg" checked />
-            JPEG</label
-          >
-          <label
-            ><input type="radio" name="format" value="image/png" /> PNG</label
-          >
-          <label
-            ><input type="radio" name="format" value="image/webp" /> WEBP</label
-          >
-        </div>
+
+      <label>Format: jpg</label>
 
         <button id="compressBtn">⚡ Compress All</button>
       </div>
+      
+      <div class="image-container">
 
       <progress id="progressBar" value="0" max="100"></progress>
       <p id="status"></p>
 
       <p id="imageCount">0 images uploaded</p>
 
-      <!-- Image List -->
-      <div id="imageList"></div>
-    </div>
+  <!-- Image List -->
+  <div id="imageList"></div>
+</div>
+</div>
 
     <script src="https://cdn.jsdelivr.net/npm/browser-image-compression"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js"></script>

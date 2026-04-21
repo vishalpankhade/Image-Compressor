@@ -64,48 +64,68 @@ function renderImages() {
   });
 }
 
-// Quality UI
-const qualitySlider = document.getElementById("quality");
-const qualityValue = document.getElementById("qualityValue");
+async function compressToTarget(file, targetKB) {
+  let quality = 0.9;
+  let compressed;
 
-qualitySlider.addEventListener("input", () => {
-  qualityValue.innerText = qualitySlider.value + "%";
-});
+  while (quality > 0.1) {
+    compressed = await imageCompression(file, {
+      initialQuality: quality,
+      useWebWorker: true,
+      fileType: "image/jpeg",
+      maxWidthOrHeight: 1920, // very important
+    });
+
+    const sizeKB = compressed.size / 1024;
+
+    if (sizeKB <= targetKB) {
+      return compressed;
+    }
+
+    quality -= 0.1;
+  }
+
+  return compressed; // best possible
+}
 
 // Compress all
+
 document.getElementById("compressBtn").addEventListener("click", async () => {
+  const targetKB = parseInt(document.getElementById("targetSize").value);
   const zip = new JSZip();
   const progressBar = document.getElementById("progressBar");
   const status = document.getElementById("status");
 
-  const quality = parseFloat(qualitySlider.value) / 100;
-  const format = document.querySelector('input[name="format"]:checked').value;
-
   const batchSize = 10;
+  const concurrency = 2;
+
+  let processed = 0;
 
   for (let i = 0; i < filesArray.length; i += batchSize) {
     const batch = filesArray.slice(i, i + batchSize);
 
-    await Promise.all(
-      batch.map(async (file, index) => {
-        const compressed = await imageCompression(file, {
-          initialQuality: quality,
-          useWebWorker: true,
-          fileType: format,
-        });
+    for (let j = 0; j < batch.length; j += concurrency) {
+      const smallBatch = batch.slice(j, j + concurrency);
 
-        const extension = format.split("/")[1];
-        const newName = file.name.split(".")[0] + "." + extension;
+      await Promise.all(
+        smallBatch.map(async (file) => {
+          try {
+            const compressed = await compressToTarget(file, targetKB);
 
-        zip.file(newName, compressed);
+            const newName = file.name.split(".")[0] + ".jpg";
+            zip.file(newName, compressed);
+          } catch (err) {
+            console.error("Failed:", file.name);
+          }
 
-        const progress = Math.round(
-          ((i + index + 1) / filesArray.length) * 100,
-        );
-        progressBar.value = progress;
-        status.innerText = `Processing ${i + index + 1}/${filesArray.length}`;
-      }),
-    );
+          // Progress update
+          processed++;
+          const progress = Math.round((processed / filesArray.length) * 100);
+          progressBar.value = progress;
+          status.innerText = `Processing ${processed}/${filesArray.length}`;
+        }),
+      );
+    }
   }
 
   const blob = await zip.generateAsync({ type: "blob" });
@@ -122,17 +142,13 @@ document.getElementById("compressBtn").addEventListener("click", async () => {
 async function downloadSingle(index) {
   const file = filesArray[index];
 
-  const compressed = await imageCompression(file, {
-    initialQuality: parseFloat(qualitySlider.value),
-    useWebWorker: true,
-    fileType: document.getElementById("format").value,
-  });
+  const targetKB = parseInt(document.getElementById("targetSize").value);
+  const compressed = await compressToTarget(file, targetKB);
 
   const link = document.createElement("a");
   link.href = URL.createObjectURL(compressed);
-  const extension = document
-    .querySelector('input[name="format"]:checked')
-    .value.split("/")[1];
+  const extension = "jpg";
+
   link.download = file.name.split(".")[0] + "." + extension;
 
   link.click();
